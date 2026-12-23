@@ -4,6 +4,7 @@ Reusable Flutter UI essentials with zero external dependencies and automatic Lig
 
 ## Included Components
 
+- **Floating SnackBar Overlay:** `AppSnackBar`, `AppSnackBarHost`, `AppSnackBarBottomBarMeasurer`, `AppSnackBarTheme`, `AppSnackBarType` (no `BuildContext` required, no queue backlog, swipe-down to dismiss, keyboard & bottom bar aware)
 - **Grouped Settings (iOS/modern style):** `SettingsSectionHeader`, `SettingsSectionGroup`, `SettingsRowIcon`, `SettingsNavigationRow`, `SettingsToggleRow`
 - **Empty / Offline / Error States:** `CenteredInfoMessage` (layered icon emblem, title, subtitle, primary CTA button with optional icon, subtle secondary action link)
 - **Adaptive Text:** `AdaptiveLabel` (automatically switches from `label` to `compactLabel` on narrow screens, tight constraints, or large accessibility text scales)
@@ -20,10 +21,31 @@ dependencies:
   flutter_core_ui:
     git:
       url: https://github.com/Abi2737/flutter_core_ui.git
-      ref: v0.1.0
+      ref: v0.2.0
 ```
 
 ## Quick Examples
+
+### Floating SnackBar
+
+```dart
+MaterialApp(
+  builder: (context, child) => AppSnackBarHost(
+    child: child ?? const SizedBox.shrink(),
+  ),
+  home: Scaffold(
+    body: ...,
+    bottomNavigationBar: AppSnackBarBottomBarMeasurer(
+      child: NavigationBar(...),
+    ),
+  ),
+);
+
+// Call from anywhere without BuildContext:
+AppSnackBar.instance.showSuccess('Saved!');
+AppSnackBar.instance.showError('Connection failed.');
+AppSnackBar.instance.showInfo('Item added', actionLabel: 'View', onAction: () {});
+```
 
 ### Grouped Settings
 

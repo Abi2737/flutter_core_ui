@@ -1,6 +1,6 @@
 name: flutter_core_ui
-description: Reusable Flutter UI essentials — responsive breakpoints, AdaptiveLabel, iOS-style grouped settings, CenteredInfoMessage, and glass-sheen AppShimmer/Skeleton with Light/Dark theming.
-version: 0.1.0
+description: Reusable Flutter UI essentials — floating SnackBar overlay, responsive breakpoints, AdaptiveLabel, iOS-style grouped settings, CenteredInfoMessage, and glass-sheen AppShimmer/Skeleton with Light/Dark theming.
+version: 0.2.0
 repository: https://github.com/Abi2737/flutter_core_ui
 
 environment:
